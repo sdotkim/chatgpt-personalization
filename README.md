@@ -55,3 +55,10 @@ If you’re unsure which stage to target, set `stage: global` and let the orches
 It may also be possible (though not yet confirmed) to define multi-stage specifications.
 
 For a complete list of stages and working examples, see gbg.template.
+
+
+---
+## Roadmap
+- add profile templates for fast switching using a directive
+- harmonize all definitions with consistent schema (still evolves)
+- convert to JSON to avoid extra step?
