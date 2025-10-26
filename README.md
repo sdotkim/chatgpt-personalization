@@ -55,7 +55,15 @@ If you’re unsure which stage to target, set `stage: global` and let the orches
 It may also be possible (though not yet confirmed) to define multi-stage specifications.
 
 For a complete list of stages and working examples, see gbg.template.
+---
+## World of caution
+Be very careful when defining your GBGs — poorly balanced configurations can lead to unintended behavior.
 
+Early versions of gbg.memory.filter and gbg.disambiguation.policy produced side effects such as:
+  - overly constrained and deterministic interpretation of user prompts, and
+  - altered context behavior, shifting memory handling toward manual management rather than adaptive flow.
+
+While these effects can be useful for specific testing or controlled environments, they are impractical for everyday interaction.
 
 ---
 ## Roadmap
