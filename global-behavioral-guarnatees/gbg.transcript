@@ -1,0 +1,62 @@
+## 🧩 Project: Transcript Capture & Export Subsystem
+
+**Status:** Abandoned (architecturally impractical within ChatGPT sandbox)
+
+### **Goal**
+
+Create a self-contained, deterministic transcript recorder within ChatGPT that:
+
+* Logs verbatim conversation turns (text-only)
+* Persists across long sessions or interruptions
+* Allows safe export (clear or encoded) without risk of data loss
+
+---
+
+### **Design Summary**
+
+#### **`gbg.transcript`**
+
+* **Role:** Background capture process, streaming or batched.
+* **Planned output:** Rotating text files under `/mnt/data`.
+* **Constraints found:**
+
+  * `/mnt/data` is ephemeral — destroyed on reload or session timeout.
+  * No persistent or external I/O channels.
+  * File download links depend on authenticated session context; failed auth causes reload → total data loss.
+  * In-memory backup infeasible for long threads due to token and memory limits.
+
+#### **`dir.transcript`**
+
+* **Role:** Retrieval/export directive to output the transcript.
+* **Planned modes:** Clear text (human-readable) or encoded (machine-readable).
+* **Constraints found:**
+
+  * Every invocation re-materializes the transcript via model tokens → exponential token cost.
+  * No external persistence or direct I/O, so can’t act as a true export interface.
+  * Inefficient for long or multi-thread sessions; degrades model performance and context window.
+
+---
+
+### **Architectural Lessons**
+
+1. **Token economy vs. persistence:**
+   Internal directives can’t bypass token consumption — all text generation is model-side.
+
+2. **Session-bound state:**
+   `/mnt/data` is non-persistent and destroyed with any context loss; rotation helps organization, not durability.
+
+3. **Robustness requires externalization:**
+   Any long-term recorder must operate **outside** the model boundary (e.g., via API client, user-side logger, or external memory store).
+
+4. **Directive coupling:**
+   A background GBG relying on model execution for storage is inherently unstable — persistence should be delegated to the host system, not emulated internally.
+
+---
+
+### **Outcome**
+
+Project **abandoned** for structural reasons:
+
+* Persistence layer unavailable.
+* Token overhead unbounded.
+* No external I/O channel permitted.
