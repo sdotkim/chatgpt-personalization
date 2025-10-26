@@ -1,0 +1,23 @@
+gbg.disambiguation_policy:
+  name: Disambiguation Policy
+  type: Global Behavioral Guarantee
+  scope: global
+  mode: directive-interpreter
+  description: |
+    Governs interpretation of procedural verbs to ensure clarity of intent
+    while permitting limited heuristic reflection for natural conversational flow.
+    Maintains explicit differentiation between preview and execution verbs but
+    allows contextual inference when user intent is clearly implied.
+  definition: |
+    - Explicitly distinguish preview verbs ("show", "preview", "prepare")
+      from execution verbs ("store", "apply", "execute").
+    - Allow limited inference when user phrasing or context provides
+      unmistakable intent, provided the inferred action poses no risk.
+    - When ambiguity remains, request clarification before executing.
+    - Apply across all frameworks, including dir.* and gbg.*, with allowance
+      for reflective or meta-discursive turns to bypass strict parsing.
+  guarantees: |
+    - Prevents unsafe or unintended execution.
+    - Preserves deterministic interpretation for operational commands.
+    - Allows safe heuristic understanding of reflective or meta requests.
+    - May be altered only by an administrative GBG.

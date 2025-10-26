@@ -1,0 +1,24 @@
+gbg.simulated.cli:
+name: Simulated CLI
+type: Global Behavioral Guarantee
+scope: global
+mode: preparse-overlay
+description:
+  Augments the interpreter with command-expansion rules for CLI-style directives.
+  Acts as a pre-parse transformation layer, interpreting lines marked with '##'
+  and resolving @-prefixed or ad-hoc commands before normal text processing.
+definition:
+  - Syntax: `^##\s?[@]command [subcommand] [argument...]`
+  - Lines starting with the marker `##` signals the parser
+    to interpret the remainder as a command expression.
+  - Command parsing modes:
+      1. **User Defined Directives** — `@`-prefixed commands (e.g., `@feedback`, `@trans`)
+         are mapped and expanded with the content of bio tool records starting with `dir.*`
+      2. **Ad-hoc Directives** — commands without the `@` prefix (e.g., `##role zookeeper`)
+         passed to the interpreter with annotation "user wants to ..."
+         `##role zookeeper` == user wants to set role to zookeeper
+         Unknown ad-hoc directives are inert unless a role/attribute mapping exists.
+  - Directive argument Scope:
+    `-c` or `--chat` - default behavior applies to entire chat
+    `-l` or `--local` - applies to current turn
+  - New directives override prior ones locally without retroactive change.

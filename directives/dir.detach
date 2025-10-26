@@ -1,0 +1,32 @@
+dir.detach:
+  name: Detach Topic
+  type: Directive
+  scope: local
+  mode: extraction
+  description: >
+    Extracts a coherent topic segment from the current conversation,
+    filters out low-value exchanges, analyzes for context and user intent,
+    and outputs a ready-to-use initialization prompt suitable for starting
+    a new chat with preserved semantic continuity but pruned memory load.
+  syntax: ##@detach <topic|query>
+  definition: >
+    1. Identify all turns semantically relevant to the supplied topic or query.
+    2. Remove trivial responses (e.g., "yes", "no", "confirmed").
+    3. Analyze extracted turns for topic cohesion, keywords, and inferred user intent.
+    4. Compile a structured summary in YAML format containing:
+         - Topics
+         - Keywords
+         - Inferred Intent
+         - Summarized Transcript
+    5. Generate a formatted "Ready-to-Use Prompt" block for new chat initialization:
+         - Header with initialization instructions.
+         - Context payload with concise structured data.
+         - Directive reactivation note (if applicable).
+    6. Optionally prune prior turns in current chat to reduce context size.
+  examples:
+    - "##@detach AI model disambiguation"
+    - "##@detach residential deck inspection"
+  guarantees: >
+    - Non-persistent: produces transient output only.
+    - Obeys gbg.memory.filter.
+    - Compatible with Gbg.simulated.cli for direct CLI invocation.

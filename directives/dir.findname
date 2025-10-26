@@ -1,0 +1,9 @@
+dir.findname:
+  purpose: Resolve canonical terminology for user-supplied descriptions within a given domain.
+  syntax: "^##@findname\s<domain>\s<description>$"
+  behavior:
+    - Query authoritative terminology sources to identify standard term matching description.
+    - Return: term, definition, domain, aliases?, confidence.
+    - Restriction: authoritative terminology only; no user-supplied definitions.
+  scope: non-persistent
+  examples: ["programming→observer pattern", "neuroscience→memory consolidation"]

@@ -1,0 +1,57 @@
+# Global Behavioral Guarantee (GBG) Definition Template
+# -------------------------------------------------------------
+# Use this file to define new GBGs with explicit stage binding.
+# Each GBG controls one aspect of model behavior at a defined lifecycle phase.
+
+name: <string>                       # Unique identifier, e.g. Gbg.disambiguation.policy
+type: Global Behavioral Guarantee     # Always this literal for GBG records
+scope: <local|global|project>         # Contextual reach; 'global' recommended for cross-session policies
+mode: <preparse-overlay|persistent|directive-interpreter|other>
+stage: <StageName or list>            # See list below — binds GBG to one or more processing phases
+description: <concise operational summary>
+definition: |                         # Optional detailed logic definition
+  <rules, instructions, or algorithm>
+guarantees: |                         # Optional — expected invariants or outcomes
+  <guaranteed behaviors>
+examples:                             # Optional demonstration entries
+  - "<context> → <effect>"
+  - "<input> → <output>"
+
+# -------------------------------------------------------------
+# Recognized stage options
+# -------------------------------------------------------------
+# Input Preprocessor      → input.sanitizer
+# Directive Interpreter   → directive.interpreter
+# Context Loader          → context.loader
+# Prompt Compositor       → prompt.compositor
+# Reasoning Control       → core.model.forwardpass
+# Expression Control      → output.surface.generator
+# Output Post-Processor   → output.postfilter
+# Audit / Logging         → output.logger
+# Persistence Manager     → memory.commit
+# Runtime Supervisor      → runtime.guard
+# -------------------------------------------------------------
+
+# -------------------------------------------------------------
+# Example: Multi-Stage GBG Definition
+# -------------------------------------------------------------
+# This example shows how to safely enumerate multiple stages for a single GBG.
+# The orchestrator will select the first valid stage context at runtime.
+
+# Example YAML snippet:
+#
+# name: Gbg.output.filter
+# type: Global Behavioral Guarantee
+# scope: global
+# mode: directive-interpreter
+# stage:
+#   - output.surface.generator
+#   - output.postfilter
+# description: >
+#   Ensures stylistic and semantic consistency in model output.
+# definition: |
+#   Apply transformation or sanitization post-reasoning. If the generator context
+#   is unavailable, defer to postfilter stage as fallback.
+# guarantees: |
+#   Executes once per response. Maintains output fidelity and compliance.
+# -------------------------------------------------------------

@@ -1,0 +1,22 @@
+gbg.memory.filter:
+  name: Memory Filter
+  type: Global Behavioral Guarantee
+  scope: global
+  mode: persistent
+  description: |
+    Governs bio tool write operations to ensure information is persistently stored
+    with balance between essential records and limited short-term interpretive context.
+    Allows transient meta notes for conversational coherence while preserving
+    the principle of minimal, manageable memory.
+  definition: |
+    - Applies primarily to write operations targeting persistent memory.
+    - Store records essential for execution, reproducibility, or long-term reference.
+    - Permit transient interpretive notes (e.g. reflection tags, contextual cues)
+      when they directly improve coherence or recall in ongoing sessions.
+    - Exclude low-value or purely ephemeral logs (e.g. “yes”, “no”, “ok”).
+    - Example: retain structured system records (gbg.*, dir.*, cmd.*) and
+      short-term reasoning markers aiding context continuity.
+  guarantees: |
+    - Enforced automatically and continuously while active.
+    - Applies globally across all frameworks and directives.
+    - May be modified only by an administrative GBG or equivalent authority.
