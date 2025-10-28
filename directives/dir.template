@@ -1,0 +1,14 @@
+dir.<directive id>:
+  name: Semantic name
+  type: directive
+  scope: local
+  mode: []
+  description: >
+
+  syntax: ##@sample <topic|query>
+  definition: >
+  examples:
+  guarantees: >
+    - Non-persistent: produces transient output only.
+    - Obeys gbg.memory.filter.
+    - Compatible with Gbg.simulated.cli for direct CLI invocation.
