@@ -1,0 +1,26 @@
+dir.directive:
+  name: Directive Manager
+  type: meta-directive
+  scope: local
+  description: >
+    Manages other directives: show current version, prepare multiple output formats,
+    save to persistent memory, and read stored directives.
+  syntax: ##@directive [action] <directive-name>
+  definition: >
+    Actions:
+      - show        : print the current actively worked-on version in YAML
+      - prep        : print three versions:
+                      1. YAML (human-readable)
+                      2. YAML compressed (machine-readable, retains formatting)
+                      3. JSON converted one-liner (machine-readable)
+      - save        : save JSON converted one-liner to persistent memory
+      - read        : retrieve a directive stored in persistent memory, convert to YAML, and print
+  examples:
+    - ##@directive show dir.cheatsheet
+    - ##@directive prep dir.man
+    - ##@directive save dir.man
+    - ##@directive read dir.man
+  guarantees: >
+    - Deterministic: same output for same directive/action each session
+    - Reduces repetitive manual operations
+    - Fully compatible with Gbg.simulated.cli
