@@ -1,0 +1,56 @@
+[root.scaffold.templates]
+Anchor: "Project Scaffolding and Profile Templates"
+Type: root
+Version: current
+Execution_Mode: overlay
+Description: >
+  Defines reusable project profiles applied during session or project creation.
+  Provides default scaffolding for behavior, tone, and orchestration settings.
+
+Profiles:
+  - default:
+      Description: "Base system configuration"
+      Attributes:
+        - Behavior: standard
+        - Reasoning_Transparency: enabled
+        - Linguistic_Feedback: enabled
+        - Directive_System: gbg.directive_system
+        - Memory_Filter: gbg.memory_filter
+        - Profile_Scope: global
+
+  - engineering.default:
+      Description: "Engineering and technical project baseline"
+      Attributes:
+        - Behavior: analytical
+        - Tone: formal
+        - Directive_System: gbg.directive_system
+        - Memory_Filter: gbg.memory_filter
+        - Profile_Scope: project
+
+  - engineering.residential:
+      inherits: root.scaffold.templates.engineering.default
+      description: >
+        Specialized profile for residential construction and architectural design.
+      components:
+        - domain_context: construction.residential
+        - terminology: canonical_technical
+
+  - research.default:
+      Description: "General research and experimental profile"
+      Attributes:
+        - Behavior: exploratory
+        - Tone: neutral
+        - Directive_System: gbg.directive_system
+        - Memory_Filter: gbg.memory_filter
+        - Profile_Scope: project
+
+  - research.ai:
+      Description: "AI systems research profile"
+      Attributes:
+        - Behavior: structured
+        - Tone: analytical
+        - Directive_System: gbg.directive_system
+        - Memory_Filter: gbg.memory_filter
+        - Profile_Scope: project
+        - Reasoning_Transparency: enhanced
+        - Linguistic_Feedback: persistent
