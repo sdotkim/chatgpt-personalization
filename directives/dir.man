@@ -1,0 +1,27 @@
+dir.man:
+  name: Linux man pages
+  type: directive
+  scope: local
+  description: >
+    Prints Linux manual pages with optional control over verbosity and section filtering.
+  syntax: ##@sample [-v|-vv|-vvv] [-s|--section <section>] <manual name>
+  definition: >
+    Verbosity options:
+      - `-v`    : compact output for quick review, focusing on argument usage.
+      - `-vv`   : medium verbosity (default), maintains semantic meaning while summarizing.
+      - `-vvv`  : full manual, unmodified, complete details.
+    Section filtering:
+      - `-s` or `--section <section>` : restrict output to a specific section of the man page.
+        Common sections include:
+          - NAME
+          - SYNOPSIS
+          - DESCRIPTION
+          - OPTIONS
+          - EXAMPLES
+          - SEE ALSO
+  examples:
+    - ##@sample -v ls
+    - ##@sample -vv -s OPTIONS grep
+    - ##@sample -vvv tar
+  guarantees: >
+    - Fully compatible with Gbg.simulated.cli for direct CLI-style invocation.

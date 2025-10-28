@@ -1,0 +1,29 @@
+dir.cheatsheet:
+  name: Command Cheat Sheet
+  type: directive
+  scope: local
+  description: >
+    Generates a concise, visually structured cheat sheet for a command or subcommand,
+    showing common commands, flags, and examples in a table-like format.
+  syntax: ##@cheatsheet <command> [subcommand] [-v|-vv|-vvv]
+  definition: >
+    - Output format:
+      - Sections: NAME, SYNOPSIS, COMMON COMMANDS, OPTIONS, EXAMPLES
+      - If subcommand is provided, focus on relevant operations
+    - Verbosity options:
+      - `-v`   : minimal common commands
+      - `-vv`  : default set of commands
+      - `-vvv` : extended list of common operations for the command/subcommand
+    - Example mapping for `dnf`:
+      - Main command:
+        - install, remove, update, upgrade, list, search
+      - Subcommand `repo`:
+        - list, enable, disable
+  examples:
+    - ##@cheatsheet dnf
+    - ##@cheatsheet -vvv dnf repo
+    - ##@cheatsheet ls
+  guarantees: >
+    - Deterministic output: same cheat sheet produced each session
+    - Formatted for quick scanning and reference
+    - Fully compatible with Gbg.simulated.cli for direct CLI-style invocation
