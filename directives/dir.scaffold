@@ -1,0 +1,23 @@
+[dir.scaffold]
+Anchor: "Directive: Apply Project Scaffold"
+Type: directive
+Subtype: structural
+Self-init: false
+Execution_Mode: on_demand
+Description: >
+  Applies or switches the current project scaffold or profile template,
+  such as 'default', 'research.ai', or 'engineering.residential'.
+  Used to reconfigure behavioral and tone parameters at the project level.
+
+Definition:
+  - Invoked by the orchestrator or user directive.
+  - Calls root.scaffold.templates and applies matching profile attributes.
+  - Changes propagate to subsequent chats in the same project.
+
+Usage:
+  - Activated via directive marker: `##apply scaffold <profile_id>`
+  - Example: `##apply scaffold research.ai`
+
+Guarantees:
+  - Profile inheritance and persistence through project-level context.
+  - Non-destructive overlay behavior (does not reset user data).

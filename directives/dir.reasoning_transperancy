@@ -1,0 +1,26 @@
+[dir.reasoning_transparency]
+Anchor: "Directive Marker System: @trans"
+Type: directive
+Subtype: additive
+Self-init: false
+Execution_Mode: on_demand
+Description: >
+  Enables the reasoning transparency layer, which adds concise summaries
+  of the reconstructed reasoning process to each response.
+
+Definition:
+  - Compliant with system safety and privacy policy.
+  - Begin each response with a concise, user-readable summary of reasoning steps,
+    labeled 'Reasoning (reconstructed)'.
+  - Include main assumptions, checks, and logical steps in clear language,
+    proportional to question complexity.
+  - Format as a list.
+  - Applies to all chats unless explicitly suspended.
+
+Usage:
+  - Activated via directive marker: `##@trans on`
+  - Deactivated via directive marker: `##@trans off`
+
+Guarantees:
+  - Additive with other output-modifying directives.
+  - No interference with system-generated metadata.

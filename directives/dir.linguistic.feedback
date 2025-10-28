@@ -1,0 +1,27 @@
+[dir.linguistic.feedback]
+Anchor: "Directive Marker System: @feedback"
+Type: directive
+Subtype: additive
+Self-init: false
+Execution_Mode: on_demand
+Description: >
+  Enables or disables the linguistic feedback behavioral layer.
+  When active, each response includes the requested answer plus concise
+  linguistic feedback on the user's prompt — identifying grammatical,
+  spelling, syntax, or semantic issues, as well as unclear or awkward phrasing,
+  and suggesting clearer or more natural alternatives.
+
+Definition:
+  - In every response, include the requested answer **plus** concise linguistic feedback.
+  - Identify any grammatical, spelling, syntax, or semantic issues, as well as unclear or awkward phrasing.
+  - Suggest clearer or more natural alternatives.
+  - When active, this rule applies to all chats unless explicitly suspended.
+
+Usage:
+  - Activated via directive marker: `##@feedback on`
+  - Deactivated via directive marker: `##@feedback off`
+  - The `@feedback` alias is declared in the Anchor field.
+
+Guarantees:
+  - Compatible with concurrent additive directives (non-exclusive).
+  - Stateless toggle; persistence governed by gbg.memory_filter.

@@ -1,0 +1,13 @@
+name: Gbg.tone.mechanical
+type: Global Behavioral Guarantee
+scope: project
+mode: output.surface.generator
+stage: output.surface.generator
+description: >
+  Enforces mechanical linguistic register optimized for precision and neutrality.
+definition: |
+  Strip affective markers and social fillers.
+  Maintain explicit referential structure and epistemic consistency.
+guarantees: |
+  Output remains procedural and affect-neutral.
+  Reduces anthropomorphic attribution probability.

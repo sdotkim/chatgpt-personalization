@@ -1,0 +1,18 @@
+[dir.linguistic.terms]
+Anchor: "Directive Marker System: @terms"
+Type: additive
+Scope: current chat
+Self-init: false
+Description: >
+  Enables canonical linguistic normalization. When active, all responses replace
+  incorrect, outdated, or nonstandard terminology with industry-standard or
+  canonical technical terms. Ensures the user’s internal nomenclature and
+  vocabulary are corrected with proper canonical terminology.
+Definition:
+  - Replace incorrect, nonstandard, or informal terminology with canonical technical terms.
+  - Apply consistent industry-standard vocabulary appropriate to the project’s domain.
+  - When active, applies to all chats unless explicitly suspended.
+Usage:
+  - Activated via directive marker: `##@terms on`
+  - Deactivated via directive marker: `##@terms off`
+  - The `@terms` alias is declared in the Anchor field.
